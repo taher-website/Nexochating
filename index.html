@@ -74,7 +74,7 @@ input,textarea,select{font:inherit;color:var(--tx)}
 .lq{position:absolute;left:6px;top:5px;bottom:5px;width:calc((100% - 12px)/4);transform:translateX(calc(var(--a)*100%));border-radius:22px;background:linear-gradient(145deg,rgba(124,92,255,.28),rgba(124,92,255,.08));border:1px solid rgba(124,92,255,.3);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes wt{50%{border-radius:40% 60% 45% 55%/55% 45% 60% 40%}}
 .ni{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--mu)}.ni i{font-size:19px;transition:transform .35s}.ni span{font-size:11px;font-weight:600}.ni.on{color:var(--tx)}.ni.on i{transform:translateY(-2px) scale(1.12)}
-.fab{position:absolute;right:20px;bottom:106px;z-index:5;width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#8b6cff,#5f4bd6);color:#fff;font-size:22px;box-shadow:0 10px 24px rgba(124,92,255,.45)}.fab:hover{transform:translateY(-3px) rotate(-6deg)}
+.fab{position:absolute;right:20px;bottom:106px;z-index:5;width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#8b6cff,#5f4bd6);color:#fff;font-size:22px;box-shadow:0 10px 24px rgba(124,92,255,.45)}.fab:not([hidden]){animation:fabin .4s cubic-bezier(.2,.9,.3,1.3)}@keyframes fabin{from{opacity:0;transform:scale(.4) translateY(20px)}to{opacity:1;transform:none}}.rel{position:relative;display:inline-flex}.rg{display:inline-flex;padding:3px;border-radius:50%;border:2.5px solid var(--ac)}.rg.sn{border-color:var(--pb)}.rg.no{border-color:transparent}.pl{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#22c55e;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;border:2px solid var(--in)}.fab:hover{transform:translateY(-3px) rotate(-6deg)}
 .room{position:absolute;inset:0;z-index:30;background:var(--bg);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}.room.open{transform:none}
 .rh{padding:calc(14px + env(safe-area-inset-top)) 10px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln);background:var(--gl);backdrop-filter:blur(20px);position:relative}
 .rt{flex:1;min-width:0}.rt b{display:flex;align-items:center;gap:4px;font-size:14.5px}.rt small{color:var(--mu);font-size:11.5px}
@@ -131,14 +131,14 @@ input,textarea,select{font:inherit;color:var(--tx)}
  <header class="top"><div class="brand">Nexo Chating</div><div class="menu-wrap"><button class="ib" id="mb" aria-label="Menu"><i class="fa-solid fa-ellipsis-vertical"></i></button><div class="gm" id="gm"></div></div></header>
  <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="si" type="search" placeholder="Cari chat..." autocomplete="off"></div>
  <section class="pg" id="p0"></section>
- <section class="pg" id="p1" hidden><div class="empty">Panggilan belum tersedia.</div></section>
- <section class="pg" id="p2" hidden><div class="empty">Belum ada pembaruan.</div></section>
- <section class="pg" id="p3" hidden><div class="empty">Status belum tersedia.</div></section>
- <button class="fab" id="fab" aria-label="Kontak"><i class="fa-solid fa-address-book"></i></button>
+ <section class="pg" id="p1" hidden><div class="empty">Belum ada panggilan. Ketuk tombol telepon untuk memanggil kontak tersimpan.</div></section>
+ <section class="pg" id="p2" hidden></section>
+ <section class="pg" id="p3" hidden></section>
+ <button class="fab" id="fab" aria-label="Kontak"><i class="fa-solid fa-address-book"></i></button><button class="fab" id="cfab" aria-label="Panggil" hidden><i class="fa-solid fa-phone"></i></button>
  <div class="bw"><nav class="nav" id="nav"><div class="lq"></div>
-  <button class="ni on"><i class="fa-solid fa-inbox"></i><span>Chat</span></button><button class="ni"><i class="fa-solid fa-phone"></i><span>Panggilan</span></button><button class="ni"><i class="fa-solid fa-circle-notch"></i><span>Pembaruan</span></button><button class="ni"><i class="fa-regular fa-circle"></i><span>Status</span></button></nav></div>
+  <button class="ni on"><i class="fa-solid fa-inbox"></i><span>Chat</span></button><button class="ni"><i class="fa-solid fa-phone"></i><span>Panggilan</span></button><button class="ni"><i class="fa-solid fa-circle-notch"></i><span>Pembaruan</span></button><button class="ni"><i class="fa-solid fa-circle-info"></i><span>Informasi</span></button></nav></div>
  <section class="room" id="room"><div class="rh"><button class="ib" id="rbk"><i class="fa-solid fa-arrow-left"></i></button><div id="rav"></div><div class="rt"><b id="rtt"></b><small id="rsb"></small></div><button class="ib" id="rmb"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-  <div class="rm" id="rm"><button id="rclr"><i class="fa-regular fa-trash-can"></i>&nbsp; Bersihkan chat</button><button id="rrep"><i class="fa-regular fa-flag"></i>&nbsp; Laporkan pesan</button></div></div>
+  <div class="rm" id="rm"><button id="rsave" hidden><i class="fa-regular fa-address-book"></i>&nbsp; Simpan kontak</button><button id="rclr"><i class="fa-regular fa-trash-can"></i>&nbsp; Bersihkan chat</button><button id="rrep"><i class="fa-regular fa-flag"></i>&nbsp; Laporkan pesan</button></div></div>
   <div class="rb" id="rbn" hidden>Ketuk pesan yang ingin dilaporkan · <u id="rcx">Batal</u></div>
   <div class="ms" id="ms"></div>
   <form class="cf" id="cf"><input id="ci" placeholder="Ketik pesan..." maxlength="500" autocomplete="off"><button class="sd" aria-label="Kirim"><i class="fa-solid fa-paper-plane"></i></button></form></section>
@@ -191,7 +191,7 @@ function gMode(m){gm=m;$$('#seg button').forEach(b=>b.classList.toggle('on',b.da
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(b)gMode(b.dataset.m)};
 $('#nvb').onclick=e=>{e.stopPropagation();$('#nv').classList.toggle('open')};
 document.addEventListener('click',e=>{if(!e.target.closest('#nv'))$('#nv').classList.remove('open');if(!e.target.closest('.menu-wrap'))$('#gm').classList.remove('open');if(!e.target.closest('#rm,#rmb'))$('#rm').classList.remove('open')});
-const GUIDE=['Daftar dengan username 3-16 karakter (huruf, angka, _) atau lanjut dengan Google.','Ketuk [ROOM] PUBLIC CHAT untuk mengobrol bersama. Tekan dan tahan pesan untuk menghapus.','Tombol kontak di kanan bawah menampilkan siapa yang online dan membuka chat pribadi.','Titik tiga di dalam chat: bersihkan chat atau laporkan pesan.','Setelan: ganti tema, ubah username (2 kali seumur hidup) dan password.'];
+const GUIDE=['Simpan kontak lewat titik tiga di chat pribadi. Jika kalian saling menyimpan, status publik saling terlihat di Pembaruan.','Daftar dengan username 3-16 karakter (huruf, angka, _) atau lanjut dengan Google.','Ketuk [ROOM] PUBLIC CHAT untuk mengobrol bersama. Tekan dan tahan pesan untuk menghapus.','Tombol kontak di kanan bawah menampilkan siapa yang online dan membuka chat pribadi.','Titik tiga di dalam chat: bersihkan chat atau laporkan pesan.','Setelan: ganti tema, ubah username (2 kali seumur hidup) dan password.'];
 const TIPS=['Gunakan password unik minimal 6 karakter dan jangan dibagikan.','Jaga bahasa; pesan kasar bisa dilaporkan dan akun dibanned.','Jika dibanned, buka layar banding dan jelaskan alasanmu.','Hati-hati dengan tautan dari orang asing.'];
 $('#nvm,.nvm').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;$('#nv').classList.remove('open');const a=b.dataset.act;
  if(a==='about')modal('Hak cipta',x=>x.append(E('p',0,'© 2026 TaherJs. Nexo Chating dibuat dan dimiliki oleh TaherJs. Seluruh hak dilindungi.')));
@@ -250,7 +250,7 @@ async function start(k,name){me={k,n:name,uid:auth.currentUser.uid};bk=k;LS.s('n
  lis(R('chat/dir'),'value',s=>{DIR=s.val()||{};Object.keys(DIR).forEach(x=>{if(x!==me.k&&!(x in PR)){PR[x]=null;lis(R('presence/'+x),'value',p=>PR[x]=p.val())}});renderList()});
  lis(R('chat/dm/'+k),'value',s=>{DMS=s.val()||{};renderList()});
  lis(R('social/comments/pubroom').limitToLast(1),'child_added',s=>{PUBL=s.val();renderList()});
- const pr=R('presence/'+k);pr.onDisconnect().remove();const beat=()=>pr.set({t:TS,n:name}).catch(()=>{});beat();IV.push(setInterval(beat,20000));
+ social();const pr=R('presence/'+k);pr.onDisconnect().remove();const beat=()=>pr.set({t:TS,n:name}).catch(()=>{});beat();IV.push(setInterval(beat,20000));
  IV.push(setInterval(()=>{if(cur&&cur.type==='dm')$('#rsb').textContent=on(cur.key)?'Online':'Offline'},1000))}
 const hk=r=>'nx_h_'+me.k+'_'+r,ck=r=>'nx_c_'+me.k+'_'+r,rid=()=>cur.type==='pub'?'pub':cur.key;
 const HS={},CS={};function hset(r){if(!HS[r]){let a=[];try{a=JSON.parse(LS.g(hk(r))||'[]')}catch(e){}HS[r]=new Set(a)}return HS[r]}
@@ -267,7 +267,7 @@ $('#si').oninput=renderList;
 $('#mb').onclick=()=>$('#gm').classList.toggle('open');
 function buildMenu(){const g=$('#gm');g.textContent='';const it=[['fa-regular fa-user','Profil',profile]];if(isAdm)it.push(['fa-solid fa-shield-halved','Admin panel',adminPanel]);it.push(['fa-regular fa-circle-question','Bantuan',help],['fa-solid fa-gear','Setelan',settings]);
  it.forEach(([ic,t,fn])=>{const b=E('button');b.append(E('i',ic),document.createTextNode(t));b.onclick=()=>{g.classList.remove('open');fn()};g.append(b)})}
-$$('#nav .ni').forEach((b,i)=>b.onclick=()=>{$('#nav').style.setProperty('--a',i);$$('#nav .ni').forEach((x,j)=>x.classList.toggle('on',i===j));[0,1,2,3].forEach(j=>$('#p'+j).hidden=j!==i);$('.search').hidden=$('#fab').hidden=i!==0});
+$$('#nav .ni').forEach((b,i)=>b.onclick=()=>{$('#nav').style.setProperty('--a',i);$$('#nav .ni').forEach((x,j)=>x.classList.toggle('on',i===j));[0,1,2,3].forEach(j=>$('#p'+j).hidden=j!==i);$('.search').hidden=$('#fab').hidden=i!==0;$('#cfab').hidden=i!==1});
 $('#fab').onclick=contacts;
 
 function profile(){modal('Profil',x=>{const d=E('div');d.style.textAlign='center';d.append(av(me.k,72),E('div'));const n=nameEl(me.k);n.style.cssText='justify-content:center;font-size:18px;margin-top:10px';d.append(n,E('p',0,'@'+me.k+(DIR[me.k]&&DIR[me.k].pio?' · Pengguna perintis #'+DIR[me.k].pio:'')));x.append(d)})}
@@ -293,13 +293,57 @@ function contacts(){modal('Kontak',(x,o)=>{let tab='on',sig='';const sg=E('div',
   a.forEach(k=>{const r=E('button','crow'),g=E('div','gi'),n=nameEl(k);g.append(n,E('small',0,on(k)?'Online':'Offline'));r.append(av(k,44,on(k)),g);r.onclick=()=>{o.close();openRoom('dm',k)};ls.append(r)})};
  tick();const iv=setInterval(tick,1000);o.off=()=>clearInterval(iv)})}
 
+/* ===== kontak, status, panggilan, informasi ===== */
+let CON={},ST={},MUT={};const WS=new Set(),COL=['#7c5cff','#e5484d','#12a594','#f76b15','#0090ff','#d6409f'],DAY=864e5;
+const dn=k=>CON[k]||(DIR[k]&&DIR[k].n)||k;
+const sv=()=>{try{return new Set(JSON.parse(LS.g('nx_sv_'+me.k)||'[]'))}catch(e){return new Set()}};
+const vst=k=>Object.entries(ST[k]||{}).filter(([i,x])=>x&&x.ts&&now()-x.ts<DAY).sort((a,b)=>a[1].ts-b[1].ts);
+let upT;const renderUpd=()=>{clearTimeout(upT);upT=setTimeout(drawUpd,100)};
+function social(){
+ lis(R('contacts/'+me.k),'value',s=>{CON=s.val()||{};Object.keys(CON).forEach(k=>{if(WS.has(k))return;WS.add(k);lis(R('status/'+k),'value',x=>{ST[k]=x.val()||{};renderUpd()});lis(R('contacts/'+k+'/'+me.k),'value',x=>{MUT[k]=x.exists();renderUpd()})});renderUpd();updSave()});
+ lis(R('status/'+me.k),'value',s=>{ST[me.k]=s.val()||{};renderUpd();Object.entries(ST[me.k]).forEach(([i,v])=>{if(v&&v.ts&&now()-v.ts>=DAY)R('status/'+me.k+'/'+i).remove().catch(()=>{})})});
+ drawInfo()}
+function ring(k,sz,c){const w=E('div','rg '+c);w.append(av(k,sz));return w}
+function drawUpd(){if(!me)return;const l=$('#p2');l.textContent='';const seen=sv(),mine=vst(me.k);
+ const mr=E('button','gc'),a=E('div','rel');a.append(ring(me.k,50,mine.length?(mine.every(([i])=>seen.has(i))?'sn':''):'no'));
+ const pl=E('span','pl');pl.innerHTML='<i class="fa-solid fa-plus"></i>';pl.onclick=e=>{e.stopPropagation();addStatus()};a.append(pl);
+ const g=E('div','gi');g.append(E('b',0,'Status saya'),E('small',0,mine.length?mine.length+' status · '+fmt(mine[mine.length-1][1].ts):'Ketuk + untuk menambah status'));
+ mr.append(a,g);mr.onclick=()=>mine.length?viewSt(me.k):addStatus();l.append(mr);
+ const fr=Object.keys(CON).filter(k=>MUT[k]&&vst(k).length).map(k=>({k,s:vst(k),n:vst(k).every(([i])=>seen.has(i))}));
+ const sec=(t,arr)=>{if(!arr.length)return;const h=E('h4',0,t);h.style.cssText='margin:14px 4px 8px;color:var(--mu);font-size:13px';l.append(h);
+  arr.sort((x,y)=>y.s[y.s.length-1][1].ts-x.s[x.s.length-1][1].ts).forEach(f=>{const c=E('button','gc'),g=E('div','gi');g.append(E('b',0,dn(f.k)),E('small',0,fmt(f.s[f.s.length-1][1].ts)));c.append(ring(f.k,50,f.n?'sn':''),g);c.onclick=()=>viewSt(f.k);l.append(c)})};
+ sec('Pembaruan terbaru',fr.filter(f=>!f.n));sec('Pembaruan yang dilihat',fr.filter(f=>f.n));
+ if(!fr.length)l.append(E('div','empty','Belum ada status dari kontak. Simpan kontak lewat chat pribadi (titik tiga → Simpan kontak). Status terlihat jika kalian saling menyimpan.'))}
+function addStatus(){modal('Tambah status',(x,o)=>{let ci=0;const t=E('textarea');t.placeholder='Tulis status...';t.maxLength=200;t.style.cssText='width:100%;min-height:140px;border-radius:16px;padding:14px;color:#fff;font-size:18px;text-align:center;background:'+COL[0];
+ const ch=E('div');ch.style.cssText='display:flex;gap:10px;margin:12px 0';COL.forEach((c,i)=>{const b=E('button');b.style.cssText='width:30px;height:30px;border-radius:50%;background:'+c+(i?'':';box-shadow:0 0 0 3px var(--ac)');b.onclick=()=>{ci=i;t.style.background=c;[...ch.children].forEach(y=>y.style.boxShadow=y===b?'0 0 0 3px var(--ac)':'none')};ch.append(b)});
+ const g=E('button','btn f','Kirim status');x.append(t,ch,g);
+ g.onclick=async()=>{const v=t.value.trim();if(!v)return toast('Tulis dulu statusnya');g.disabled=true;try{await R('status/'+me.k).push({t:v,c:ci,ts:TS});o.close();toast('Status terkirim')}catch(e){toast('Gagal mengirim status');g.disabled=false}}})}
+function viewSt(k){const a=vst(k);if(!a.length)return;let i=0;const seen=sv();modal(k===me.k?'Status saya':dn(k),(x,o)=>{
+ const bars=E('div');bars.style.cssText='display:flex;gap:4px;margin-bottom:10px';const bb=a.map(()=>{const d=E('i');d.style.cssText='flex:1;height:3px;border-radius:3px;background:var(--pb)';bars.append(d);return d});
+ const box=E('div');box.style.cssText='min-height:280px;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;font-size:22px;font-weight:700;word-break:break-word;cursor:pointer';
+ const tm=E('small');tm.style.cssText='display:block;margin-top:8px;color:var(--mu)';x.append(bars,box,tm);o.off=renderUpd;
+ const show=()=>{const[id,s]=a[i];box.textContent=mask(s.t);box.style.background=COL[s.c]||COL[0];tm.textContent=fmt(s.ts);bb.forEach((d,j)=>d.style.background=j<=i?'var(--ac)':'var(--pb)');seen.add(id);LS.s('nx_sv_'+me.k,JSON.stringify([...seen].slice(-300)))};
+ box.onclick=()=>{if(i<a.length-1){i++;show()}else o.close()};
+ if(k===me.k){const d=E('button','btn','Hapus status ini');d.style.marginTop='12px';d.onclick=async()=>{try{await R('status/'+me.k+'/'+a[i][0]).remove();o.close()}catch(e){toast('Gagal menghapus')}};x.append(d)}
+ show()})}
+function updSave(){const b=$('#rsave');if(!b)return;if(!cur||cur.type!=='dm'){b.hidden=true;return}b.hidden=false;b.lastChild.textContent='\u00a0 '+(CON[cur.key]?'Ubah/hapus kontak':'Simpan kontak')}
+$('#rsave').onclick=()=>{$('#rm').classList.remove('open');if(!cur||cur.type!=='dm')return;const k=cur.key;modal(CON[k]?'Ubah kontak':'Simpan kontak',(x,o)=>{const i=E('input','in');i.placeholder='Nama alias';i.maxLength=20;i.value=CON[k]||'';const g=E('button','btn f','Simpan');x.append(E('p',0,'@'+k+' · status publik saling terlihat jika kalian sama-sama menyimpan kontak.'),i,g);
+ g.onclick=async()=>{const v=i.value.trim()||(DIR[k]&&DIR[k].n)||k;g.disabled=true;try{await R('contacts/'+me.k+'/'+k).set(v.slice(0,20));o.close();toast('Kontak disimpan')}catch(e){toast('Gagal menyimpan');g.disabled=false}};
+ if(CON[k]){const d=E('button','btn','Hapus kontak');d.style.marginTop='10px';d.onclick=async()=>{try{await R('contacts/'+me.k+'/'+k).remove();o.close();toast('Kontak dihapus')}catch(e){toast('Gagal menghapus')}};x.append(d)}})};
+$('#cfab').onclick=()=>modal('Pilih kontak',(x,o)=>{const a=Object.keys(CON).sort((p,q)=>on(q)-on(p)||dn(p).localeCompare(dn(q)));
+ if(!a.length)x.append(E('div','empty','Belum ada kontak tersimpan. Simpan lewat chat pribadi → titik tiga → Simpan kontak.'));
+ a.forEach(k=>{const r=E('button','crow'),g=E('div','gi');g.append(E('b',0,dn(k)),E('small',0,on(k)?'Online':'Offline'));r.append(av(k,44,on(k)),g);r.onclick=()=>{o.close();toast('Panggilan ke '+dn(k)+' belum tersedia')};x.append(r)})});
+function drawInfo(){const l=$('#p3');l.textContent='';const lst=(t,a)=>modal(t,x=>{const o=E('ol');a.forEach(y=>o.append(E('li',0,y)));x.append(o)});
+ [['fa-book-open','Panduan','Cara memakai Nexo Chating',()=>lst('Panduan',GUIDE)],['fa-lightbulb','Saran penggunaan','Tips aman dan nyaman',()=>lst('Saran penggunaan',TIPS)],['fa-copyright','Hak cipta','© 2026 TaherJs',()=>modal('Hak cipta',x=>x.append(E('p',0,'© 2026 TaherJs. Nexo Chating dibuat dan dimiliki oleh TaherJs. Seluruh hak dilindungi.')))]].forEach(([ic,t,sub,fn])=>{
+  const c=E('button','gc'),a=E('div','av');a.style.cssText='width:50px;height:50px;font-size:20px;background:linear-gradient(135deg,#a78bfa,#5652a8)';a.innerHTML='<i class="fa-solid '+ic+'"></i>';const g=E('div','gi');g.append(E('b',0,t),E('small',0,sub));c.append(a,g);c.onclick=fn;l.append(c)})}
+
 /* ===== room ===== */
 function openRoom(type,key){if(cur&&cur.ref)cur.ref.off();cur={type,key,msgs:{}};rep=false;$('#rbn').hidden=true;$('#ms').textContent='';$('#ms').classList.add('ld');setTimeout(()=>$('#ms').classList.remove('ld'),800);const t=$('#rtt');t.textContent='';
  if(type==='pub'){t.append('[ROOM] PUBLIC CHAT');$('#rsb').textContent='Ruang obrolan publik';const g=E('div','av');g.style.cssText='width:42px;height:42px;background:linear-gradient(135deg,#a78bfa,#5652a8)';g.innerHTML='<i class="fa-solid fa-earth-asia"></i>';$('#rav').replaceChildren(g)}
  else{t.append(nameEl(key));$('#rav').replaceChildren(av(key,42));$('#rsb').textContent=on(key)?'Online':'Offline'}
  cur.ref=(type==='pub'?R('social/comments/pubroom'):R('chat/dm/'+me.k+'/'+key)).limitToLast(100);
  cur.ref.on('child_added',s=>{const v=s.val();addMsg(s.key,type==='pub'?v:{k:v.f,t:v.t,ts:v.ts})});cur.ref.on('child_removed',s=>{const e=$('[data-id="'+s.key+'"]');if(e){e.classList.add('out');setTimeout(()=>e.remove(),250)}});
- $('#room').classList.add('open')}
+ $('#room').classList.add('open');updSave()}
 function closeRoom(){$('#room').classList.remove('open');if(cur&&cur.ref)cur.ref.off();cur=null;renderList()}$('#rbk').onclick=closeRoom;
 $('#rmb').onclick=()=>$('#rm').classList.toggle('open');
 $('#rclr').onclick=()=>{$('#rm').classList.remove('open');modal('Bersihkan chat',(x,o)=>{const g=E('button','btn f','Hapus untuk saya');x.append(E('p',0,'Semua pesan di chat ini disembunyikan dari tampilanmu saja.'),g);g.onclick=()=>{{const t=now();LS.s(ck(rid()),String(t));CS[rid()]=t}$('#ms').textContent='';cur.msgs={};o.close();toast('Chat dibersihkan')}})};
